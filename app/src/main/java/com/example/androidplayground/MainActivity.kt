@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import com.example.androidplayground.ui.theme.AndroidPlaygroundTheme
-import com.example.androidplayground.stocks.StockApp
+import com.example.androidplayground.stocks.ProductsApp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             AndroidPlaygroundTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    StockApp(Modifier.padding(innerPadding))
+                    ProductsApp(Modifier.padding(innerPadding))
                 }
             }
         }
