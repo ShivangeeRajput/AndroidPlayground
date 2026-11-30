@@ -13,6 +13,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.androidplayground.products.DetailScreen
 import com.example.androidplayground.products.ProductListScreen
+import com.example.androidplayground.productss.ProductDetailScreen
+import com.example.androidplayground.productss.ProductsScreen
 import com.example.androidplayground.ui.theme.AndroidPlaygroundTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,6 +22,38 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+//            AndroidPlaygroundTheme {
+//                val navController = rememberNavController()
+//                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+//                    NavHost(
+//                        navController = navController,
+//                        startDestination = "list",
+//                        modifier = Modifier.padding(innerPadding),
+//                    ) {
+//                        composable("list") {
+//                            ProductListScreen(onClick = { id -> navController.navigate("detail/$id") })
+//                        }
+//                        composable("detail/{id}") { entry ->
+//                            val id = entry.arguments?.getString("id")!!.toInt()
+//                            DetailScreen(id)
+//                        }
+//
+//                        composable(route = "list") {
+//                            ProductsScreen(onClick = {id -> navController.navigate("detail/$id")})
+//                        }
+//
+//
+//                        composable(route = "detail/{id}") { entry->
+//                            val id = entry.arguments?.getString("id")!!.toInt()
+//                            ProductDetailScreen(id)
+//                        }
+//
+//                    }
+//                }
+//
+//
+//            }
+
             AndroidPlaygroundTheme {
                 val navController = rememberNavController()
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
@@ -27,17 +61,19 @@ class MainActivity : ComponentActivity() {
                         navController = navController,
                         startDestination = "list",
                         modifier = Modifier.padding(innerPadding),
-                    ) {
+                    )
+                    {
                         composable("list") {
-                            ProductListScreen(onClick = { id -> navController.navigate("detail/$id") })
+                            ProductsScreen(onClick = {id -> navController.navigate(("detail/$id"))})
                         }
-                        composable("detail/{id}") { entry ->
+                        composable("detail/{id}") { entry->
                             val id = entry.arguments?.getString("id")!!.toInt()
-                            DetailScreen(id)
+                            ProductDetailScreen(id)
                         }
                     }
                 }
             }
+
         }
     }
 }
