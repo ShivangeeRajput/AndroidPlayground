@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">AndroidPlayground</string>
+    <string name="stocks_title">Stocks</string>
+    <string name="stocks_empty">No stocks found</string>
 </resources>
